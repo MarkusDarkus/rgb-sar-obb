@@ -1,0 +1,119 @@
+{
+  "classes": [
+    "bridge",
+    "harbor",
+    "oil tank",
+    "playground",
+    "airport",
+    "wind turbine"
+  ],
+  "metrics": {
+    "bridge": {
+      "gt": 382,
+      "pred": 5175,
+      "tp": 0,
+      "recall": 0.0,
+      "ap": 0.0,
+      "angle_n": 0,
+      "angle_mae": null
+    },
+    "harbor": {
+      "gt": 2,
+      "pred": 5175,
+      "tp": 0,
+      "recall": 0.0,
+      "ap": 0.0,
+      "angle_n": 0,
+      "angle_mae": null
+    },
+    "oil tank": {
+      "gt": 72,
+      "pred": 5175,
+      "tp": 0,
+      "recall": 0.0,
+      "ap": 0.0,
+      "angle_n": 0,
+      "angle_mae": null
+    },
+    "playground": {
+      "gt": 82,
+      "pred": 5175,
+      "tp": 0,
+      "recall": 0.0,
+      "ap": 0.0,
+      "angle_n": 0,
+      "angle_mae": null
+    },
+    "airport": {
+      "gt": 2,
+      "pred": 5175,
+      "tp": 0,
+      "recall": 0.0,
+      "ap": 0.0,
+      "angle_n": 0,
+      "angle_mae": null
+    },
+    "wind turbine": {
+      "gt": 144,
+      "pred": 5175,
+      "tp": 0,
+      "recall": 0.0,
+      "ap": 0.0,
+      "angle_n": 0,
+      "angle_mae": null
+    }
+  },
+  "oracle_confusion": [
+    [
+      14,
+      0,
+      1,
+      2,
+      1,
+      364
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      2,
+      6,
+      3,
+      0,
+      0,
+      61
+    ],
+    [
+      0,
+      3,
+      8,
+      4,
+      0,
+      67
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      2,
+      28,
+      8,
+      0,
+      2,
+      104
+    ]
+  ],
+  "differing_label_files": 0,
+  "invalid": 0,
+  "map50": 0.0
+}

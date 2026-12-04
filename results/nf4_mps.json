@@ -1,0 +1,14 @@
+{
+  "device": "mps",
+  "layers_nf4": 210,
+  "input": [
+    1,
+    2,
+    3,
+    512,
+    512
+  ],
+  "answer": " Yes\n\nFor this image:\n1\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n",
+  "seconds": 2.832727416884154,
+  "peak_cuda_bytes": null
+}

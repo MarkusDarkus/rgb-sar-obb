@@ -1,0 +1,398 @@
+[
+  {
+    "tile": "8137",
+    "x": 0,
+    "y": 0,
+    "query": "building",
+    "raw": "[]",
+    "valid_polygon": false,
+    "reference": []
+  },
+  {
+    "tile": "8137",
+    "x": 0,
+    "y": 1,
+    "query": "building",
+    "raw": "[]",
+    "valid_polygon": false,
+    "reference": [
+      [
+        181,
+        175
+      ],
+      [
+        176,
+        187
+      ],
+      [
+        181,
+        188
+      ],
+      [
+        185,
+        176
+      ]
+    ],
+    "iou": 0
+  },
+  {
+    "tile": "8137",
+    "x": 0,
+    "y": 2,
+    "query": "building",
+    "raw": "[]",
+    "valid_polygon": false,
+    "reference": [
+      [
+        143,
+        130
+      ],
+      [
+        141,
+        134
+      ],
+      [
+        153,
+        139
+      ],
+      [
+        155,
+        135
+      ]
+    ],
+    "iou": 0
+  },
+  {
+    "tile": "8137",
+    "x": 1,
+    "y": 0,
+    "query": "building",
+    "raw": "[]",
+    "valid_polygon": false,
+    "reference": []
+  },
+  {
+    "tile": "8137",
+    "x": 1,
+    "y": 1,
+    "query": "building",
+    "raw": "[]",
+    "valid_polygon": false,
+    "reference": []
+  },
+  {
+    "tile": "8137",
+    "x": 1,
+    "y": 2,
+    "query": "building",
+    "raw": "[]",
+    "valid_polygon": false,
+    "reference": [
+      [
+        157,
+        161
+      ],
+      [
+        146,
+        187
+      ],
+      [
+        165,
+        195
+      ],
+      [
+        176,
+        169
+      ]
+    ],
+    "iou": 0
+  },
+  {
+    "tile": "8137",
+    "x": 2,
+    "y": 0,
+    "query": "building",
+    "raw": "[]",
+    "valid_polygon": false,
+    "reference": []
+  },
+  {
+    "tile": "8137",
+    "x": 2,
+    "y": 1,
+    "query": "building",
+    "raw": "[]",
+    "valid_polygon": false,
+    "reference": [
+      [
+        44,
+        115
+      ],
+      [
+        35,
+        139
+      ],
+      [
+        127,
+        172
+      ],
+      [
+        136,
+        148
+      ]
+    ],
+    "iou": 0
+  },
+  {
+    "tile": "8137",
+    "x": 2,
+    "y": 2,
+    "query": "building",
+    "raw": "[]",
+    "valid_polygon": false,
+    "reference": [
+      [
+        146,
+        131
+      ],
+      [
+        155,
+        147
+      ],
+      [
+        213,
+        117
+      ],
+      [
+        205,
+        101
+      ]
+    ],
+    "iou": 0
+  },
+  {
+    "tile": "7924",
+    "x": 0,
+    "y": 0,
+    "query": "building",
+    "raw": "[]",
+    "valid_polygon": false,
+    "reference": [
+      [
+        91,
+        108
+      ],
+      [
+        90,
+        130
+      ],
+      [
+        188,
+        134
+      ],
+      [
+        189,
+        111
+      ]
+    ],
+    "iou": 0
+  },
+  {
+    "tile": "7924",
+    "x": 0,
+    "y": 1,
+    "query": "building",
+    "raw": "[]",
+    "valid_polygon": false,
+    "reference": [
+      [
+        173,
+        50
+      ],
+      [
+        176,
+        55
+      ],
+      [
+        183,
+        51
+      ],
+      [
+        180,
+        46
+      ]
+    ],
+    "iou": 0
+  },
+  {
+    "tile": "7924",
+    "x": 0,
+    "y": 2,
+    "query": "building",
+    "raw": "[]",
+    "valid_polygon": false,
+    "reference": [
+      [
+        276,
+        15
+      ],
+      [
+        276,
+        16
+      ],
+      [
+        284,
+        16
+      ],
+      [
+        284,
+        14
+      ]
+    ],
+    "iou": 0
+  },
+  {
+    "tile": "7924",
+    "x": 1,
+    "y": 0,
+    "query": "building",
+    "raw": "[]",
+    "valid_polygon": false,
+    "reference": [
+      [
+        185,
+        92
+      ],
+      [
+        200,
+        173
+      ],
+      [
+        226,
+        168
+      ],
+      [
+        211,
+        87
+      ]
+    ],
+    "iou": 0
+  },
+  {
+    "tile": "7924",
+    "x": 1,
+    "y": 1,
+    "query": "building",
+    "raw": "[]",
+    "valid_polygon": false,
+    "reference": [
+      [
+        124,
+        134
+      ],
+      [
+        122,
+        137
+      ],
+      [
+        133,
+        144
+      ],
+      [
+        135,
+        140
+      ]
+    ],
+    "iou": 0
+  },
+  {
+    "tile": "7924",
+    "x": 1,
+    "y": 2,
+    "query": "building",
+    "raw": "[]",
+    "valid_polygon": false,
+    "reference": [
+      [
+        155,
+        11
+      ],
+      [
+        155,
+        13
+      ],
+      [
+        198,
+        12
+      ],
+      [
+        198,
+        10
+      ]
+    ],
+    "iou": 0
+  },
+  {
+    "tile": "7924",
+    "x": 2,
+    "y": 0,
+    "query": "building",
+    "raw": "[]",
+    "valid_polygon": false,
+    "reference": [
+      [
+        133,
+        134
+      ],
+      [
+        133,
+        139
+      ],
+      [
+        146,
+        138
+      ],
+      [
+        146,
+        134
+      ]
+    ],
+    "iou": 0
+  },
+  {
+    "tile": "7924",
+    "x": 2,
+    "y": 1,
+    "query": "building",
+    "raw": "[]",
+    "valid_polygon": false,
+    "reference": [
+      [
+        104,
+        108
+      ],
+      [
+        83,
+        187
+      ],
+      [
+        99,
+        191
+      ],
+      [
+        121,
+        113
+      ]
+    ],
+    "iou": 0
+  },
+  {
+    "tile": "7924",
+    "x": 2,
+    "y": 2,
+    "query": "building",
+    "raw": "[]",
+    "valid_polygon": false,
+    "reference": []
+  }
+]
