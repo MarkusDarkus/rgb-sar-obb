@@ -1,0 +1,114 @@
+{
+  "gate": {
+    "bridge": {
+      "gt": 72,
+      "pred": 2044,
+      "tp": 4,
+      "recall": 0.05555555555555555,
+      "ap": 0.0001591849729385546,
+      "angle_n": 4,
+      "angle_mae": 13.580364909881272
+    },
+    "harbor": {
+      "gt": 2,
+      "pred": 2044,
+      "tp": 0,
+      "recall": 0.0,
+      "ap": 0.0,
+      "angle_n": 0,
+      "angle_mae": null
+    },
+    "oil tank": {
+      "gt": 10,
+      "pred": 2044,
+      "tp": 0,
+      "recall": 0.0,
+      "ap": 0.0,
+      "angle_n": 0,
+      "angle_mae": null
+    },
+    "playground": {
+      "gt": 29,
+      "pred": 2044,
+      "tp": 6,
+      "recall": 0.20689655172413793,
+      "ap": 0.0009500682240212204,
+      "angle_n": 6,
+      "angle_mae": 10.581316444092002
+    },
+    "airport": {
+      "gt": 1,
+      "pred": 2044,
+      "tp": 0,
+      "recall": 0.0,
+      "ap": 0.0,
+      "angle_n": 0,
+      "angle_mae": null
+    },
+    "wind turbine": {
+      "gt": 144,
+      "pred": 2044,
+      "tp": 0,
+      "recall": 0.0,
+      "ap": 0.0,
+      "angle_n": 0,
+      "angle_mae": null
+    }
+  },
+  "rgb": {
+    "bridge": {
+      "gt": 72,
+      "pred": 1433,
+      "tp": 4,
+      "recall": 0.05555555555555555,
+      "ap": 0.00026606060646391287,
+      "angle_n": 4,
+      "angle_mae": 20.354575326654807
+    },
+    "harbor": {
+      "gt": 2,
+      "pred": 1433,
+      "tp": 0,
+      "recall": 0.0,
+      "ap": 0.0,
+      "angle_n": 0,
+      "angle_mae": null
+    },
+    "oil tank": {
+      "gt": 10,
+      "pred": 1433,
+      "tp": 0,
+      "recall": 0.0,
+      "ap": 0.0,
+      "angle_n": 0,
+      "angle_mae": null
+    },
+    "playground": {
+      "gt": 29,
+      "pred": 1433,
+      "tp": 2,
+      "recall": 0.06896551724137931,
+      "ap": 0.00032931446418406785,
+      "angle_n": 2,
+      "angle_mae": 19.34183435760712
+    },
+    "airport": {
+      "gt": 1,
+      "pred": 1433,
+      "tp": 0,
+      "recall": 0.0,
+      "ap": 0.0,
+      "angle_n": 0,
+      "angle_mae": null
+    },
+    "wind turbine": {
+      "gt": 144,
+      "pred": 1433,
+      "tp": 0,
+      "recall": 0.0,
+      "ap": 0.0,
+      "angle_n": 0,
+      "angle_mae": null
+    }
+  }
+}

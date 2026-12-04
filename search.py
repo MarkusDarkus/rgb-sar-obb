@@ -17,21 +17,30 @@ def main():
     ap.add_argument("--sar",required=True)
     ap.add_argument("--query",required=True)
     ap.add_argument("--top",type=int,default=5)
-    ap.add_argument("--weights",default="weights/gate.dino.pth")
+    ap.add_argument("--weights")
+    ap.add_argument("--m4",action="store_true",help="use infrastructure head and resize to 900px")
     ap.add_argument("--output",default="data/search")
     args=ap.parse_args()
     if args.top<1 or not args.query.strip():
         ap.error("expected nonempty query and positive top")
     rgb,sar=[Image.open(p).convert("RGB") for p in (args.rgb,args.sar)]
+    if args.m4 and rgb.size == sar.size:
+        rgb,sar = [im.resize((900,900)) for im in (rgb,sar)]
     if rgb.size!=sar.size or rgb.size!=(900,900):
         ap.error("expected co-registered, normalized 900 x 900 PNG images")
     vision=AutoModel.from_pretrained(DINO).to(DEVICE).eval()
     pair=torch.stack([encode(vision,im) for im in [rgb,sar]]).float()
-    net=Detector("gate")
-    net.load_state_dict(torch.load(args.weights,weights_only=True,map_location="cpu"))
-    prob=net(pair).sigmoid().numpy()
-    valid=Image.fromarray(np.asarray(rgb).any(-1)).resize((384,384),Image.Resampling.NEAREST)
-    found=list(boxes(prob*np.asarray(valid)))
+    if args.m4:
+        from centers import Centers,decode
+        net=Centers("gate")
+        net.load_state_dict(torch.load(args.weights or "weights/m4_gate.pth",weights_only=True,map_location="cpu"))
+        found=list(decode(net(pair)))
+    else:
+        net=Detector("gate")
+        net.load_state_dict(torch.load(args.weights or "weights/gate.dino.pth",weights_only=True,map_location="cpu"))
+        prob=net(pair).sigmoid().numpy()
+        valid=Image.fromarray(np.asarray(rgb).any(-1)).resize((384,384),Image.Resampling.NEAREST)
+        found=list(boxes(prob*np.asarray(valid)))
     name=os.getenv("CLIP","openai/clip-vit-base-patch32")
     clip=CLIPModel.from_pretrained(name).to(DEVICE).eval()
     processor=CLIPProcessor.from_pretrained(name,use_fast=False)
