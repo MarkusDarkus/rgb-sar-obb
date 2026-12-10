@@ -35,4 +35,20 @@ def main():
             found[tag]=dict(scene=str(name),index=int(j-lo),iou=float(score),cls=int(data["classes"][j]))
         if len(found)==3:break
     (OUT/"audit_examples.json").write_text(json.dumps(found,indent=2))
+    # This scene is tied for the smallest annotation-to-rectangle IoU on val.
+    i=int(np.flatnonzero(data["names"]=="37174")[0])
+    p=data["pts"][data["offsets"][i]+4]
+    q=np.asarray(Polygon(p).minimum_rotated_rectangle.exterior.coords)[:4]
+    out=Image.new("RGB",(800,400),"white")
+    for n,s in enumerate(("optical","sar")):
+        im=Image.open(ROOT/f"{s}/images/val/37174.jpg").convert("RGB")
+        dims=np.array(im.size);center=p.mean(0)*dims;side=max(40,np.ptp(p*dims,axis=0).max()*2)
+        origin=center-side/2
+        cut=im.crop(tuple([*origin,*(origin+side)])).resize((400,400))
+        draw=ImageDraw.Draw(cut)
+        for poly,color,width in [(q,"#ffb92b",5),(p,"#008bf0",2)]:
+            pts=[tuple(x) for x in (poly*dims-origin)*400/side]
+            draw.line(pts+[pts[0]],fill=color,width=width)
+        out.paste(cut,(n*400,0))
+    out.save(OUT/"audit_worst.jpg",quality=95)
 if __name__=="__main__":main()

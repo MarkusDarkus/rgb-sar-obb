@@ -74,7 +74,9 @@ def grid_targets(d):
     ctr=t[:,:2]*G; ix=ctr.astype(int)
     target=np.zeros((len(off)-1,8,G,G),np.float16)
     # A cell can encode one object. Keep the smaller one on collisions.
-    idx=np.argsort(-(t[:,2]*t[:,3]),kind="stable")
+    cell=im*G*G+ix[:,1]*G+ix[:,0]
+    ordered=np.lexsort((np.arange(len(cell)),t[:,2]*t[:,3],cell))
+    idx=ordered[np.r_[True,np.diff(cell[ordered])!=0]]
     vals=np.column_stack([np.ones(len(t)),ctr-ix,np.log(t[:,2:4]*G),t[:,4:6],c]).astype(np.float16)
     target[im[idx],:,ix[idx,1],ix[idx,0]]=vals[idx]
     return target,allow
@@ -94,6 +96,7 @@ def train(epochs=EPOCHS, pilot=False):
     heads={}
     for m in MODES:
         torch.manual_seed(42);heads[m]=Head(m).to(DEVICE)
+        if m!="optical":heads[m].layers.load_state_dict(heads["optical"].layers.state_dict())
     optim=torch.optim.AdamW([p for h in heads.values() for p in h.parameters()],lr=.001)
     d=arrays("train"); grid,allow=grid_targets(d)
     ids0=np.arange(len(allow))
