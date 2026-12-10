@@ -1,0 +1,27 @@
+{
+  "split": "val",
+  "images": 22112,
+  "objects": 190154,
+  "valid": 190154,
+  "malformed": 0,
+  "sensor_txt_diff": 0,
+  "outside": 1948,
+  "empty": 0,
+  "classes": [
+    83878,
+    5134,
+    68296,
+    29436,
+    714,
+    2696
+  ],
+  "rectangle_iou_quantiles": [
+    0.5401475503358001,
+    0.9997572459584385,
+    0.9999427953126621,
+    1.0
+  ],
+  "below_95": 188,
+  "below_50": 0,
+  "ccw": 190154
+}

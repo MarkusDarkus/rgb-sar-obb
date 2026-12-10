@@ -1,0 +1,19 @@
+{
+  "center_outside": 0,
+  "top5_limit": 78060,
+  "grids": {
+    "16": {
+      "collisions": 56596,
+      "median": 0.9987593475359731,
+      "min": 0.5399871317356705,
+      "under50": 0
+    },
+    "96": {
+      "collisions": 3550,
+      "median": 0.9996831858209811,
+      "min": 0.5402746612495796,
+      "under50": 0
+    }
+  },
+  "duplicate_ids_train_val": 0
+}

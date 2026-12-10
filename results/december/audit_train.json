@@ -1,0 +1,27 @@
+{
+  "split": "train",
+  "images": 56116,
+  "objects": 490878,
+  "valid": 490878,
+  "malformed": 0,
+  "sensor_txt_diff": 0,
+  "outside": 5032,
+  "empty": 0,
+  "classes": [
+    212978,
+    14060,
+    177026,
+    77768,
+    1872,
+    7174
+  ],
+  "rectangle_iou_quantiles": [
+    0.5288210187535368,
+    0.9997615314179402,
+    0.9999433347457106,
+    1.0
+  ],
+  "below_95": 398,
+  "below_50": 0,
+  "ccw": 490878
+}

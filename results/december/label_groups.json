@@ -1,0 +1,29 @@
+{
+  "val": {
+    "files": 22112,
+    "unique_label_files": 10410,
+    "repeat_histogram": {
+      "2": 9824,
+      "4": 526,
+      "6": 60
+    },
+    "id_offset_pairs": 11056,
+    "same_label_in_offset_pairs": 11056
+  },
+  "train": {
+    "files": 56116,
+    "unique_label_files": 24558,
+    "repeat_histogram": {
+      "2": 21717,
+      "6": 385,
+      "4": 2323,
+      "8": 128,
+      "12": 3,
+      "10": 2
+    },
+    "id_offset_pairs": 28058,
+    "same_label_in_offset_pairs": 28058
+  },
+  "shared_label_hashes": 2252,
+  "val_files_with_label_hash_in_train": 5122
+}
