@@ -7,6 +7,7 @@ from PIL import Image
 from benchmark import DEVICE,G,MODES,Head,Stem,arrays,batch_images,sync
 from audit import CACHE,OUT,ROOT,NAMES
 from score import Scores
+from cache_images import read_raster
 
 CONFIG=[("optical","clean"),("sar","clean"),("fusion","clean"),("optical","haze"),
         ("fusion","haze"),("optical","contrast"),("fusion","contrast"),("optical","cloud"),
@@ -44,11 +45,23 @@ class Text:
         coords=(ctr[:,:,None,None]+radius[:,:,None,None,None]*torch.stack([xx,yy],-1))*2-1
         images=rgb.repeat_interleave(k,0)
         crops=F.grid_sample(images,coords.reshape(-1,224,224,2),align_corners=False)
+        return self.classify(crops,n,k)
+    def classify(self,crops,n,k):
         mean=crops.new_tensor([.48145466,.4578275,.40821073])[None,:,None,None]
         std=crops.new_tensor([.26862954,.26130258,.27577711])[None,:,None,None]
         feat=torch.cat([self.net.get_image_features(pixel_values=x) for x in ((crops-mean)/std).split(48)])
         logits=F.normalize(feat,dim=-1)@self.text.T
         return logits.reshape(n,k,-1).max(-1)
+    def native(self,images,box):
+        crops=[]
+        g=torch.linspace(-1,1,224,device=DEVICE);yy,xx=torch.meshgrid(g,g,indexing="ij")
+        grid=torch.stack([xx,yy],-1)
+        for pixels,p in zip(images,box):
+            image=torch.from_numpy(pixels).permute(2,0,1)[None].to(DEVICE).float()/255
+            ctr=p.mean(1);rad=((p.amax(1)-p.amin(1)).amax(-1)*.65).clamp(min=.025)
+            coords=2*(ctr[:,None,None]+rad[:,None,None,None]*grid)-1
+            crops.append(F.grid_sample(image.expand(len(p),-1,-1,-1),coords,align_corners=False))
+        return self.classify(torch.cat(crops),*box.shape[:2])
 
 @torch.inference_mode()
 def run(args):
@@ -74,7 +87,13 @@ def run(args):
                 continue
         model=Head(mode).to(DEVICE).eval();model.load_state_dict(ck[mode])
         text=Text() if mode=="held" else None
-        def forward(ix,rasters=None):
+        def originals(ix):
+            out=[]
+            for k in ix:
+                with Image.open(ROOT/f"optical/images/val/{d['names'][k]}.jpg") as im:
+                    out.append(np.array(im.convert("RGB")))
+            return out
+        def forward(ix,rasters=None,native_pixels=None):
             if rasters is None:
                 a,b=batch_images(d,ix,cond,swapped[ix] if cond=="swapped" else None)
             else:
@@ -83,21 +102,22 @@ def run(args):
                 x=stem(a) if mode!="sar" else None;y=stem(b) if mode!="optical" else None
                 box,cls,score,obj=decode(model(x,y))
             if text is not None:
-                sim,cls=text.predict(a/4+.5,box)
+                sim,cls=text.native(native_pixels if native_pixels is not None else originals(ix),box)
                 score=obj*(sim+1)/2
             return [z.cpu().numpy() for z in (box,cls,score,obj)]
         ms=[];end_ms=[]
         forward(ids[:1])
         for k in ids[np.linspace(0,len(ids)-1,min(len(ids),25)).astype(int)]:
-            sync();t=time.perf_counter();forward([k]);sync();ms.append((time.perf_counter()-t)*1000)
-            sync();t=time.perf_counter();rasters={}
+            raw=originals([k]) if text is not None else None
+            sync();t=time.perf_counter();forward([k],native_pixels=raw);sync();ms.append((time.perf_counter()-t)*1000)
+            sync();t=time.perf_counter();rasters={};raw=None
             for sen,code in [("optical","RGB"),("sar","L")]:
                 scene=d["names"][swapped[k] if sen=="sar" and cond=="swapped" else k]
-                with Image.open(ROOT/f"{sen}/images/val/{scene}.jpg") as im:
-                    im.draft(code,(112,112))
-                    a=np.asarray(im.convert(code).resize((112,112),Image.Resampling.BILINEAR))
+                path=ROOT/f"{sen}/images/val/{scene}.jpg"
+                if text is not None and sen=="optical":raw=originals([k])
+                a=read_raster(path,code)
                 rasters[sen]=a.reshape(1,112,112,-1)
-            forward([k],rasters);sync();end_ms.append((time.perf_counter()-t)*1000)
+            forward([k],rasters,native_pixels=raw);sync();end_ms.append((time.perf_counter()-t)*1000)
         sc=Scores(); geo=Scores(); independent=Scores(); top5=Scores()
         size=8 if mode=="held" else 64
         for start in range(0,len(ids),size):
@@ -115,6 +135,7 @@ def run(args):
         obj=dict(mode=mode,condition=cond,images=len(ids),epoch=ck["epoch"],weights_sha256=weights_sha,latency_ms=ms,end_to_end_ms=end_ms,
                  classes=sc.report(),distinct_label_classes=independent.report(),distinct_label_scenes=sum(k in clean_ids for k in d["names"][ids]),geometry=geo.report()[NAMES[0]])
         obj["max_candidates"]=20
+        if mode=="held":obj["text_raster"]="native optical JPEG"
         if mode=="fusion" and cond=="clean":obj["top5_classes"]=top5.report()
         tmp=f.with_suffix(".tmp")
         tmp.write_text(json.dumps(obj,indent=2));tmp.replace(f)

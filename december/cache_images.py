@@ -7,6 +7,11 @@ from PIL import Image
 from audit import CACHE,ROOT,COUNTS
 
 SIZE=112
+def read_raster(path,code):
+    with Image.open(path) as im:
+        im.draft(code,(SIZE,SIZE))
+        return np.array(im.convert(code).resize((SIZE,SIZE),Image.Resampling.BILINEAR)).reshape(SIZE,SIZE,-1)
+
 def build(split,sensor):
     names=sorted(p.stem for p in (ROOT/f"optical/labels/{split}").glob("*.txt"))
     if len(names)!=COUNTS[split]:return False
@@ -20,9 +25,7 @@ def build(split,sensor):
     paths=[p for p in (ROOT/f"{sensor}/images/{split}").glob("*.jpg") if not mask[index[p.stem]]]
     def resize(p):
         try:
-            with Image.open(p) as im:
-                im.draft("RGB" if sensor=="optical" else "L",(SIZE,SIZE))
-                x=np.array(im.convert("RGB" if sensor=="optical" else "L").resize((SIZE,SIZE),Image.Resampling.BILINEAR))
+            x=read_raster(p,"RGB" if sensor=="optical" else "L")
             i=index[p.stem];arr[i]=x.reshape(shape[1:]);mask[i]=1
         except OSError:pass
     with ThreadPoolExecutor(5) as pool:
