@@ -27,6 +27,7 @@ def main(args):
     draw=ImageDraw.Draw(rgb);records=[]
     for i in np.argsort(-rank):
         if float(obj[0,i])<.10:continue
+        if len(records)==5:break
         p=corners[i].tolist()
         draw.line([tuple(x) for x in p+[p[0]]],fill="#ffc926",width=3)
         records.append(dict(corners_px=p,score=float(rank[i])))

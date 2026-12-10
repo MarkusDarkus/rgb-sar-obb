@@ -33,7 +33,7 @@ def read_job(job):
         dest.write_bytes(data)
     marker.touch()
 
-def main():
+def main(workers=16,reverse=False):
     index=ROOT/"index"
     buf=bytearray(index.read_bytes() if index.exists() else fetch(INDEX,SIZE))
     struct.pack_into("<Q",buf,len(buf)-34,len(buf)-98)
@@ -54,7 +54,14 @@ def main():
                 if chunk:blocks.append(chunk)
             random.Random(42).shuffle(blocks)
             jobs.extend(blocks)
-    with concurrent.futures.ThreadPoolExecutor(16) as pool:
+    if reverse:jobs.reverse()
+    with concurrent.futures.ThreadPoolExecutor(workers) as pool:
         for i,_ in enumerate(pool.map(read_job,jobs)):
             if i%10==0:print(i+1,len(jobs),flush=True)
-if __name__=="__main__":main()
+if __name__=="__main__":
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--workers",type=int,default=16)
+    parser.add_argument("--reverse",action="store_true")
+    args=parser.parse_args()
+    main(args.workers,args.reverse)
